@@ -1,0 +1,16 @@
+[
+  {
+    "_id": "6a4a1a677740f272950b04de",
+    "status": "In Contact",
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "phone": "+919419011111",
+    "userType": "Homeowner",
+    "company": "",
+    "message": "Hello, I am interested in learning more about your \"Kashmiri Gold Teak Veneer\" (SKU: SH-VEN-TK01) product. Please share catalogs and details.Requesting teak veneers catalog.",
+    "productInquiry": "SH-VEN-TK01",
+    "productInquiryName": "Kashmiri Gold Teak Veneer",
+    "createdAt": "2026-07-05T08:48:39.060Z",
+    "updatedAt": "2026-07-05T08:50:14.057Z"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "shah-industries",
+  "version": "1.0.0",
+  "description": "Premium Material Showcase and AR Room Visualizer for Shah Industries",
+  "scripts": {
+    "install-all": "npm install && npm install --prefix client && npm install --prefix server",
+    "dev": "concurrently \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
+    "start": "npm run start --prefix server",
+    "seed": "npm run seed --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
