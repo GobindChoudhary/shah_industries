@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, RefreshCw } from 'lucide-react';
+import { Search, RefreshCw } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 
 const categories = ['All', 'Plywood', 'MDF', 'HDMR', 'PVC Boards', 'Laminates', 'Veneers'];
@@ -14,7 +14,6 @@ export default function Products() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState(categoryParam);
 
-  // Sync state with URL search param
   useEffect(() => {
     setActiveCategory(categoryParam);
   }, [categoryParam]);
@@ -56,27 +55,30 @@ export default function Products() {
   };
 
   return (
-    <div className="min-h-screen bg-cream font-sans pb-24">
-      
+    <div className="min-h-screen bg-dark font-sans pb-24">
+
       {/* Page Title & Intro */}
-      <section className="bg-dark text-white py-16 px-4 text-center space-y-3">
-        <span className="text-accent uppercase tracking-[0.2em] font-semibold text-xs block">
-          Shah Industries Material Suite
-        </span>
-        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide">
-          Our Premium Materials
-        </h1>
-        <p className="text-sm text-white/60 max-w-xl mx-auto font-light leading-relaxed">
-          Browse through our vetted collection of high-density boards, waterproof plywood, luxury natural veneers, and high-gloss laminates.
-        </p>
+      <section className="relative py-20 px-4 text-center space-y-4 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent" />
+        <div className="relative z-10">
+          <span className="text-white/40 uppercase tracking-[0.25em] font-mono text-[10px] font-medium block">
+            Shah Industries Material Suite
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-wide text-white mt-3">
+            Our Premium Materials
+          </h1>
+          <p className="text-[14px] text-white/40 max-w-xl mx-auto font-light leading-relaxed mt-4">
+            Browse through our vetted collection of high-density boards, waterproof plywood, luxury natural veneers, and high-gloss laminates.
+          </p>
+        </div>
       </section>
 
       {/* Main Filter & Products Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-        
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+
         {/* Search & Category Filter bar */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 bg-white p-4 rounded-2xl border border-dark/5 shadow-md mb-10">
-          
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 bg-white/5 border border-white/5 p-4 rounded-2xl mb-10">
+
           {/* Categories Toggles */}
           <div className="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 scrollbar-none">
             <div className="flex shrink-0 gap-1.5">
@@ -84,10 +86,10 @@ export default function Products() {
                 <button
                   key={cat}
                   onClick={() => handleCategorySelect(cat)}
-                  className={`py-2 px-4 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
+                  className={`py-2 px-4 rounded-full text-[11px] font-mono font-medium uppercase tracking-[0.1em] transition-all ${
                     activeCategory === cat
-                      ? 'bg-primary text-white shadow-sm'
-                      : 'bg-cream text-dark/70 hover:bg-dark/5'
+                      ? 'bg-white text-dark'
+                      : 'text-white/50 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   {cat}
@@ -103,9 +105,9 @@ export default function Products() {
               placeholder="Search materials..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full text-xs pl-10 pr-4 py-3 rounded-full border border-dark/15 focus:outline-none focus:border-primary transition-colors bg-cream/40 font-semibold uppercase tracking-wider"
+              className="w-full text-[12px] font-mono pl-10 pr-4 py-3 rounded-full border border-white/10 focus:outline-none focus:border-white/30 transition-colors bg-white/[0.03] text-white placeholder:text-white/25 tracking-wider"
             />
-            <Search className="w-4 h-4 text-dark/40 absolute left-4 top-1/2 transform -translate-y-1/2" />
+            <Search className="w-4 h-4 text-white/25 absolute left-4 top-1/2 transform -translate-y-1/2" />
           </div>
 
         </div>
@@ -113,25 +115,25 @@ export default function Products() {
         {/* Loading Spinner */}
         {loading ? (
           <div className="py-24 flex flex-col items-center justify-center gap-3">
-            <RefreshCw className="w-10 h-10 text-primary animate-spin" />
-            <span className="text-xs uppercase tracking-widest font-bold text-dark/50">Retrieving Catalog...</span>
+            <RefreshCw className="w-8 h-8 text-white/40 animate-spin" />
+            <span className="text-[11px] uppercase tracking-[0.2em] font-mono text-white/30">Retrieving Catalog...</span>
           </div>
         ) : products.length === 0 ? (
           <div className="py-20 text-center max-w-md mx-auto space-y-4">
-            <h3 className="font-serif text-2xl font-bold text-dark">No Materials Found</h3>
-            <p className="text-sm text-dark/60 leading-relaxed">
+            <h3 className="font-display text-2xl font-medium text-white">No Materials Found</h3>
+            <p className="text-[13px] text-white/35 leading-relaxed font-light">
               We couldn't find any products fitting the search criteria. Try changing filters or browse our whole library.
             </p>
-            <button 
-              onClick={() => { setSearchQuery(''); handleCategorySelect('All'); }} 
-              className="py-2.5 px-6 rounded-full bg-primary hover:bg-primary/95 text-white font-bold text-xs uppercase tracking-wider"
+            <button
+              onClick={() => { setSearchQuery(''); handleCategorySelect('All'); }}
+              className="py-2.5 px-6 rounded-full bg-white text-dark font-mono font-semibold text-[11px] uppercase tracking-[0.1em] transition-all hover:bg-white/90"
             >
               Reset Filters
             </button>
           </div>
         ) : (
           /* Products Grid */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {products.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}

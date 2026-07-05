@@ -12,12 +12,6 @@ import Gallery from './pages/Gallery';
 import About from './pages/About';
 import Contact from './pages/Contact';
 
-// Admin Pages
-import AdminLogin from './pages/AdminLogin';
-import AdminDashboard from './pages/AdminDashboard';
-import AdminProducts from './pages/AdminProducts';
-import AdminLeads from './pages/AdminLeads';
-
 // Scroll To Top on route change helper
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -45,7 +39,7 @@ export default function App() {
     <Router>
       <ScrollToTop />
       <Routes>
-        
+
         {/* Public Routes */}
         <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
         <Route path="/products" element={<PublicLayout><Products /></PublicLayout>} />
@@ -54,12 +48,6 @@ export default function App() {
         <Route path="/gallery" element={<PublicLayout><Gallery /></PublicLayout>} />
         <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />
         <Route path="/contact" element={<PublicLayout><Contact /></PublicLayout>} />
-
-        {/* Admin Portal Routes */}
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/admin/products" element={<AdminProducts />} />
-        <Route path="/admin/leads" element={<AdminLeads />} />
 
         {/* Fallback to Home */}
         <Route path="*" element={<PublicLayout><Home /></PublicLayout>} />

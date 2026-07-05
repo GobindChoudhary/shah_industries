@@ -27,16 +27,21 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const JWT_SECRET = process.env.JWT_SECRET || 'shah_industries_secret_key_123';
+const JWT_SECRET = process.env.JWT_SECRET;
+
+if (!JWT_SECRET) {
+  console.error('❌ JWT_SECRET is not set. Set it in server/.env');
+  process.exit(1);
+}
 
 app.use(cors({
-  origin: '*', // Allows clean testing from any origin/port
+  origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
   credentials: true
 }));
 app.use(express.json({ limit: '10mb' }));
 
 // Helper paths
-const __filename = fileURLToPath(import.meta.meta? import.meta.meta.url : import.meta.url);
+const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Automatic Admin Seeding on startup

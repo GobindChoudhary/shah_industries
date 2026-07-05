@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'shah_industries_secret_key_123';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 export const verifyAdmin = (req, res, next) => {
   const authHeader = req.headers.authorization;

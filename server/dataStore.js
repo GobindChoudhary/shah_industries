@@ -91,7 +91,7 @@ export const findUserByUsername = async (username) => {
 export const createUser = async (username, password) => {
   const hashedPassword = await bcrypt.hash(password, 10);
   if (isMongoConnected) {
-    const user = new User({ username, password });
+    const user = new User({ username, password: hashedPassword });
     return await user.save();
   } else {
     const users = readJSON(USERS_FILE);

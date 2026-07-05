@@ -9,7 +9,7 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
     phone: '',
     userType: 'Homeowner',
     company: '',
-    message: productInquiryName 
+    message: productInquiryName
       ? `Hello, I am interested in learning more about your "${productInquiryName}" (SKU: ${productInquiryId || 'N/A'}) product. Please share catalogs and details.`
       : ''
   });
@@ -30,7 +30,6 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
     setLoading(true);
     setError('');
 
-    // Prepare payload
     const payload = {
       ...formData,
       productInquiry: productInquiryId || null,
@@ -50,16 +49,14 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
         throw new Error('Failed to submit inquiry. Please try again.');
       }
 
-      // Success
       setSuccess(true);
       setLoading(false);
-      
-      // Trigger celebrate confetti
+
       confetti({
         particleCount: 100,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#0B5D3B', '#C9A227', '#ffffff']
+        colors: ['#ffffff', '#888888']
       });
 
     } catch (err) {
@@ -71,12 +68,12 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
 
   if (success) {
     return (
-      <div className="bg-white rounded-2xl p-8 border border-primary/10 shadow-xl text-center space-y-6 animate-fade-in font-sans">
-        <div className="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto">
-          <CheckCircle2 className="w-10 h-10 text-primary" />
+      <div className="bg-white rounded-2xl p-8 border border-white/10 shadow-xl text-center space-y-6 animate-fade-in font-sans">
+        <div className="w-16 h-16 rounded-full bg-dark/5 text-dark flex items-center justify-center mx-auto">
+          <CheckCircle2 className="w-10 h-10" />
         </div>
         <div className="space-y-2">
-          <h3 className="font-serif text-2xl font-bold text-dark">Inquiry Submitted!</h3>
+          <h3 className="font-display text-2xl font-bold text-dark">Inquiry Submitted!</h3>
           <p className="text-sm text-dark/70 leading-relaxed max-w-sm mx-auto">
             Thank you for reaching out to Shah Industries. A senior relations executive will contact you within 24 business hours with catalogs and samples.
           </p>
@@ -86,9 +83,9 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
             href="https://wa.me/911941234567?text=Hello%20Shah%20Industries,%20I%20have%20submitted%20an%20inquiry%20form."
             target="_blank"
             rel="noopener noreferrer"
-            className="py-2.5 px-5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md"
+            className="py-2.5 px-5 rounded-full bg-dark text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md hover:bg-dark/80"
           >
-            <MessageSquare className="w-4 h-4 fill-black" /> Speed up via WhatsApp
+            <MessageSquare className="w-4 h-4" /> Speed up via WhatsApp
           </a>
           <button
             onClick={() => {
@@ -112,9 +109,9 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-6 sm:p-8 border border-dark/5 shadow-xl space-y-6 font-sans">
+    <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-6 sm:p-8 border border-white/10 shadow-xl space-y-6 font-sans">
       <div className="border-b border-dark/5 pb-4">
-        <h3 className="font-serif text-xl sm:text-2xl font-bold text-primary">
+        <h3 className="font-display text-xl sm:text-2xl font-bold text-dark">
           {productInquiryName ? `Request Catalog: ${productInquiryName}` : 'Project Inquiry Form'}
         </h3>
         <p className="text-xs text-dark/60 mt-1">
@@ -130,7 +127,6 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {/* Name */}
         <div>
           <label className="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-1.5">Full Name *</label>
           <input
@@ -140,18 +136,17 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
             value={formData.name}
             onChange={handleChange}
             placeholder="John Doe"
-            className="w-full text-sm px-4 py-3 rounded-lg border border-dark/15 focus:outline-none focus:border-primary transition-colors bg-cream/40"
+            className="w-full text-sm px-4 py-3 rounded-lg border border-dark/15 focus:outline-none focus:border-dark transition-colors bg-dark/[0.02]"
           />
         </div>
 
-        {/* User Type */}
         <div>
           <label className="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-1.5">I am a(n) *</label>
           <select
             name="userType"
             value={formData.userType}
             onChange={handleChange}
-            className="w-full text-sm px-4 py-3 rounded-lg border border-dark/15 focus:outline-none focus:border-primary transition-colors bg-cream/40"
+            className="w-full text-sm px-4 py-3 rounded-lg border border-dark/15 focus:outline-none focus:border-dark transition-colors bg-dark/[0.02]"
           >
             <option value="Homeowner">Homeowner / End User</option>
             <option value="Architect">Architect</option>
@@ -164,7 +159,6 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {/* Email */}
         <div>
           <label className="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-1.5">Email Address *</label>
           <input
@@ -174,11 +168,10 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
             value={formData.email}
             onChange={handleChange}
             placeholder="john@example.com"
-            className="w-full text-sm px-4 py-3 rounded-lg border border-dark/15 focus:outline-none focus:border-primary transition-colors bg-cream/40"
+            className="w-full text-sm px-4 py-3 rounded-lg border border-dark/15 focus:outline-none focus:border-dark transition-colors bg-dark/[0.02]"
           />
         </div>
 
-        {/* Phone */}
         <div>
           <label className="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-1.5">Phone Number *</label>
           <input
@@ -188,12 +181,11 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
             value={formData.phone}
             onChange={handleChange}
             placeholder="+91 94190 12345"
-            className="w-full text-sm px-4 py-3 rounded-lg border border-dark/15 focus:outline-none focus:border-primary transition-colors bg-cream/40"
+            className="w-full text-sm px-4 py-3 rounded-lg border border-dark/15 focus:outline-none focus:border-dark transition-colors bg-dark/[0.02]"
           />
         </div>
       </div>
 
-      {/* Company Name */}
       {formData.userType !== 'Homeowner' && (
         <div className="animate-fade-in">
           <label className="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-1.5">Company / Firm Name *</label>
@@ -204,12 +196,11 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
             value={formData.company}
             onChange={handleChange}
             placeholder="Studio Arch / Design LLC"
-            className="w-full text-sm px-4 py-3 rounded-lg border border-dark/15 focus:outline-none focus:border-primary transition-colors bg-cream/40"
+            className="w-full text-sm px-4 py-3 rounded-lg border border-dark/15 focus:outline-none focus:border-dark transition-colors bg-dark/[0.02]"
           />
         </div>
       )}
 
-      {/* Message */}
       <div>
         <label className="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-1.5">Message / Requirements *</label>
         <textarea
@@ -219,15 +210,14 @@ export default function LeadForm({ productInquiryId, productInquiryName }) {
           value={formData.message}
           onChange={handleChange}
           placeholder="Please describe your requirements, project timelines, and thickness needs..."
-          className="w-full text-sm px-4 py-3 rounded-lg border border-dark/15 focus:outline-none focus:border-primary transition-colors bg-cream/40 resize-y"
+          className="w-full text-sm px-4 py-3 rounded-lg border border-dark/15 focus:outline-none focus:border-dark transition-colors bg-dark/[0.02] resize-y"
         />
       </div>
 
-      {/* Submit Button */}
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-3 px-6 rounded-lg bg-primary hover:bg-primary/95 text-white font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 border border-accent/20 transition-all shadow-md disabled:opacity-50"
+        className="w-full py-3 px-6 rounded-lg bg-dark hover:bg-dark/80 text-white font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all shadow-md disabled:opacity-50"
       >
         {loading ? (
           <>

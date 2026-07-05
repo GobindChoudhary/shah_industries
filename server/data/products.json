@@ -1,6 +1,6 @@
 [
   {
-    "_id": "6a4a1400f32234d4a58c3192",
+    "_id": "6a4a755c5c90d7ad85020da5",
     "name": "Kashmiri Gold Teak Veneer",
     "sku": "SH-VEN-TK01",
     "category": "Veneers",
@@ -48,11 +48,11 @@
       "Formaldehyde Emission": "E1 Grade (Eco-friendly)"
     },
     "isFeatured": true,
-    "createdAt": "2026-07-05T08:21:20.063Z",
-    "updatedAt": "2026-07-05T08:21:20.063Z"
+    "createdAt": "2026-07-05T15:16:44.489Z",
+    "updatedAt": "2026-07-05T15:16:44.489Z"
   },
   {
-    "_id": "6a4a1400f32234d4a58c3193",
+    "_id": "6a4a755c5c90d7ad85020da6",
     "name": "Royal Crown Walnut Veneer",
     "sku": "SH-VEN-WN02",
     "category": "Veneers",
@@ -97,11 +97,11 @@
       "Slicing Type": "Crown Cut"
     },
     "isFeatured": true,
-    "createdAt": "2026-07-05T08:21:20.064Z",
-    "updatedAt": "2026-07-05T08:21:20.064Z"
+    "createdAt": "2026-07-05T15:16:44.491Z",
+    "updatedAt": "2026-07-05T15:16:44.491Z"
   },
   {
-    "_id": "6a4a1400f32234d4a58c3194",
+    "_id": "6a4a755c5c90d7ad85020da7",
     "name": "Titan Shield Marine Plywood (IS:710)",
     "sku": "SH-PLY-MR710",
     "category": "Plywood",
@@ -152,11 +152,11 @@
       "Preservative Loading": "> 12 kg/m3"
     },
     "isFeatured": true,
-    "createdAt": "2026-07-05T08:21:20.065Z",
-    "updatedAt": "2026-07-05T08:21:20.065Z"
+    "createdAt": "2026-07-05T15:16:44.493Z",
+    "updatedAt": "2026-07-05T15:16:44.493Z"
   },
   {
-    "_id": "6a4a1400f32234d4a58c3195",
+    "_id": "6a4a755c5c90d7ad85020da8",
     "name": "Bianco Statuario Marble Laminate",
     "sku": "SH-LAM-MS03",
     "category": "Laminates",
@@ -202,11 +202,11 @@
       "Stain Resistance": "Excellent (Grade 5)"
     },
     "isFeatured": true,
-    "createdAt": "2026-07-05T08:21:20.065Z",
-    "updatedAt": "2026-07-05T08:21:20.065Z"
+    "createdAt": "2026-07-05T15:16:44.496Z",
+    "updatedAt": "2026-07-05T15:16:44.496Z"
   },
   {
-    "_id": "6a4a1400f32234d4a58c3196",
+    "_id": "6a4a755c5c90d7ad85020da9",
     "name": "Carbon Ash Super-Matte Laminate",
     "sku": "SH-LAM-CA04",
     "category": "Laminates",
@@ -250,11 +250,11 @@
       "Antistatic Property": "Yes"
     },
     "isFeatured": false,
-    "createdAt": "2026-07-05T08:21:20.066Z",
-    "updatedAt": "2026-07-05T08:21:20.066Z"
+    "createdAt": "2026-07-05T15:16:44.498Z",
+    "updatedAt": "2026-07-05T15:16:44.498Z"
   },
   {
-    "_id": "6a4a1400f32234d4a58c3197",
+    "_id": "6a4a755c5c90d7ad85020daa",
     "name": "HDMR Ultra-Pro Density Board",
     "sku": "SH-HDM-UP18",
     "category": "HDMR",
@@ -301,11 +301,11 @@
       "Modulus of Rupture": "38 N/mm2"
     },
     "isFeatured": true,
-    "createdAt": "2026-07-05T08:21:20.067Z",
-    "updatedAt": "2026-07-05T08:21:20.067Z"
+    "createdAt": "2026-07-05T15:16:44.500Z",
+    "updatedAt": "2026-07-05T15:16:44.500Z"
   },
   {
-    "_id": "6a4a1400f32234d4a58c3198",
+    "_id": "6a4a755c5c90d7ad85020dab",
     "name": "Architectural Exterior MDF Board",
     "sku": "SH-MDF-EX12",
     "category": "MDF",
@@ -356,11 +356,11 @@
       "Moisture Expansion": "0.2% max"
     },
     "isFeatured": false,
-    "createdAt": "2026-07-05T08:21:20.068Z",
-    "updatedAt": "2026-07-05T08:21:20.068Z"
+    "createdAt": "2026-07-05T15:16:44.503Z",
+    "updatedAt": "2026-07-05T15:16:44.503Z"
   },
   {
-    "_id": "6a4a1400f32234d4a58c3199",
+    "_id": "6a4a755c5c90d7ad85020dac",
     "name": "Eco-Shield PVC Foam Board",
     "sku": "SH-PVC-FB15",
     "category": "PVC Boards",
@@ -408,7 +408,7 @@
       "Water Absorption": "0.5% max"
     },
     "isFeatured": false,
-    "createdAt": "2026-07-05T08:21:20.068Z",
-    "updatedAt": "2026-07-05T08:21:20.068Z"
+    "createdAt": "2026-07-05T15:16:44.505Z",
+    "updatedAt": "2026-07-05T15:16:44.505Z"
   }
 ]
